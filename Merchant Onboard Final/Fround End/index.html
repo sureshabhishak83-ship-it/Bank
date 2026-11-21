@@ -1,0 +1,791 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Asia Bank | Merchant Onboarding</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN SCREEN ================= -->
+
+<section id="loginScreen" class="login-page">
+
+    <div class="login-card">
+
+        <div class="bank-logo">
+            <span class="logo-icon">A</span>
+            <div>
+                <h1>ASIA BANK</h1>
+                <small>Banking Beyond Boundaries</small>
+            </div>
+        </div>
+
+        <h2>Welcome Back</h2>
+
+        <p class="subtitle">
+            Sign in to Merchant Onboarding Portal
+        </p>
+
+        <form id="loginForm">
+
+            <label>Username</label>
+
+            <input type="text" id="username"
+                   placeholder="Enter your username" required>
+
+            <label>Password</label>
+
+            <div class="password-box">
+
+                <input type="password" id="password"
+                       placeholder="Enter your password" required>
+
+                <button type="button" id="togglePassword">
+                    Show
+                </button>
+
+            </div>
+
+            <p id="loginError" class="error"></p>
+
+            <button type="submit" class="primary-btn full-btn">
+                Sign In
+            </button>
+
+        </form>
+
+        <a href="#" id="forgotLink">Forgot Password?</a>
+
+        <div class="login-footer">
+            © 2026 Asia Bank. All Rights Reserved.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FORGOT PASSWORD ================= -->
+
+<section id="forgotScreen" class="login-page hidden">
+
+    <div class="login-card">
+
+        <div class="bank-logo">
+            <span class="logo-icon">A</span>
+            <h1>ASIA BANK</h1>
+        </div>
+
+        <h2>Forgot Password?</h2>
+
+        <p class="subtitle">
+            Enter your registered email address.
+        </p>
+
+        <form id="forgotForm">
+
+            <label>Email Address</label>
+
+            <input type="email" id="resetEmail"
+                   placeholder="Enter email address" required>
+
+            <button type="submit" class="primary-btn full-btn">
+                Submit Request
+            </button>
+
+        </form>
+
+        <p id="resetMessage"></p>
+
+        <a href="#" id="backToLogin">Back to Login</a>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MAIN APPLICATION ================= -->
+
+<section id="applicationScreen" class="hidden">
+
+    <!-- HEADER -->
+
+    <header class="topbar">
+
+        <div class="bank-logo">
+            <span class="logo-icon">A</span>
+            <h2>ASIA BANK</h2>
+        </div>
+
+        <div class="user-area">
+
+            <span id="welcomeUser">Welcome</span>
+
+            <button id="logoutBtn" class="logout-btn">
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <h3>Merchant Portal</h3>
+
+            <button class="nav-btn active" data-page="dashboard">
+                Dashboard
+            </button>
+
+            <button class="nav-btn" data-page="onboarding">
+                New Application
+            </button>
+
+            <button class="nav-btn" data-page="status">
+                Application Status
+            </button>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+
+            <!-- ================= DASHBOARD ================= -->
+
+            <div id="dashboardPage" class="page">
+
+                <h1>Merchant Dashboard</h1>
+
+                <p>
+                    Welcome to Asia Bank Merchant Onboarding Portal.
+                </p>
+
+                <div class="dashboard-cards">
+
+                    <div class="stat-card">
+
+                        <h3>New Application</h3>
+
+                        <p>
+                            Register your business for Asia Bank
+                            merchant payment services.
+                        </p>
+
+                        <button id="startApplication"
+                                class="primary-btn">
+                            Start Application
+                        </button>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>Merchant Services</h3>
+
+                        <p>POS Payment Terminal</p>
+                        <p>QR Payment Facility</p>
+                        <p>Internet Payment Gateway</p>
+
+                    </div>
+
+
+                    <div class="stat-card">
+
+                        <h3>Application Status</h3>
+
+                        <p id="dashboardStatus">
+                            No application submitted
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= ONBOARDING ================= -->
+
+            <div id="onboardingPage" class="page hidden">
+
+                <h1>Merchant Registration</h1>
+
+                <p class="subtitle">
+                    Complete all required information to register
+                    your business with Asia Bank.
+                </p>
+
+
+                <!-- PROGRESS -->
+
+                <div class="progress-area">
+
+                    <div class="progress-bar">
+                        <div id="progressFill"></div>
+                    </div>
+
+                    <span id="stepText">Step 1 of 4</span>
+
+                </div>
+
+
+                <form id="merchantForm" novalidate>
+
+
+                    <!-- ========== STEP 1 ========== -->
+
+                    <div class="form-step active">
+
+                        <h2>Business Information</h2>
+
+
+                        <label>Business Legal Name *</label>
+
+                        <input type="text" id="businessName"
+                               maxlength="150" required>
+
+
+                        <label>Business Trading Name *</label>
+
+                        <input type="text" id="tradingName"
+                               maxlength="150" required>
+
+
+                        <label>Business Registration Type *</label>
+
+                        <select id="businessType" required>
+
+                            <option value="">Select business type</option>
+
+                            <option value="Individual">
+                                Individual
+                            </option>
+
+                            <option value="Sole Proprietor">
+                                Sole Proprietor
+                            </option>
+
+                            <option value="Private Limited">
+                                Private Limited Company
+                            </option>
+
+                        </select>
+
+
+                        <label>Business Category *</label>
+
+                        <select id="businessCategory" required>
+
+                            <option value="">Select category</option>
+
+                            <option>Retail</option>
+                            <option>Restaurant</option>
+                            <option>Supermarket</option>
+                            <option>Hotel</option>
+                            <option>Education</option>
+                            <option>Healthcare</option>
+                            <option>Travel and Tourism</option>
+                            <option>Professional Services</option>
+                            <option value="Other">Other</option>
+
+                        </select>
+
+
+                        <div id="otherCategoryBox" class="hidden">
+
+                            <label>Enter Business Category *</label>
+
+                            <input type="text" id="otherCategory">
+
+                        </div>
+
+
+                        <!-- FACILITY TYPE -->
+
+                        <label>Merchant Facility Type *</label>
+
+                        <select id="facilityType" required>
+
+                            <option value="">Select facility type</option>
+
+                            <option value="POS Only">POS Only</option>
+
+                            <option value="QR Only">QR Only</option>
+
+                            <option value="IPG Facility">
+                                IPG Facility
+                            </option>
+
+                        </select>
+
+
+                        <!-- REGISTRATION DETAILS -->
+
+                        <div id="registrationFields" class="hidden">
+
+                            <h3>Business Registration Details</h3>
+
+                            <label>Business Registration Number *</label>
+
+                            <input type="text" id="registrationNumber">
+
+                            <label>Business Registration Date *</label>
+
+                            <input type="date" id="registrationDate">
+
+                        </div>
+
+
+                        <label>Business Address *</label>
+
+                        <textarea id="businessAddress"
+                                  maxlength="500" required></textarea>
+
+
+                        <label>District *</label>
+
+                        <select id="district" required>
+
+                            <option value="">Select district</option>
+
+                            <option>Colombo</option>
+                            <option>Gampaha</option>
+                            <option>Kalutara</option>
+                            <option>Kandy</option>
+                            <option>Galle</option>
+                            <option>Matara</option>
+                            <option>Jaffna</option>
+                            <option>Kurunegala</option>
+                            <option>Anuradhapura</option>
+                            <option>Badulla</option>
+                            <option>Ratnapura</option>
+                            <option>Other</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ========== STEP 2 ========== -->
+
+                    <div class="form-step">
+
+                        <h2 id="merchantDetailsHeading">
+                            Merchant Information
+                        </h2>
+
+
+                        <label id="merchantNameLabel">
+                            Merchant Full Name *
+                        </label>
+
+                        <input type="text" id="merchantName"
+                               maxlength="150" required>
+
+
+                        <label>NIC Number *</label>
+
+                        <input type="text" id="nic"
+                               maxlength="12"
+                               placeholder="Enter 12-character NIC"
+                               required>
+
+
+                        <label>Contact Number *</label>
+
+                        <input type="tel" id="phone"
+                               placeholder="07XXXXXXXX"
+                               maxlength="10" required>
+
+
+                        <label>Email Address *</label>
+
+                        <input type="email" id="email" required>
+
+
+                        <label>Residential Address *</label>
+
+                        <textarea id="residentialAddress"
+                                  required></textarea>
+
+
+                        <!-- OWNER / DIRECTOR INFORMATION -->
+
+                        <div id="directorSection" class="hidden">
+
+                            <h3>Owner / Director Information</h3>
+
+                            <p class="subtitle">
+                                Enter the required details for each
+                                owner or company director.
+                            </p>
+
+                            <label>Number of Directors / Owners *</label>
+
+                            <input type="number" id="directorCount"
+                                   min="1" max="20" value="1">
+
+                            <div id="directorContainer"></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- ========== STEP 3 ========== -->
+
+                    <div class="form-step">
+
+                        <h2>Bank Account Details</h2>
+
+
+                        <label>Bank Name *</label>
+
+                        <select id="bankName" required>
+
+                            <option value="">Select Bank</option>
+
+                            <option>Asia Bank</option>
+                            <option>Bank of Ceylon</option>
+                            <option>People's Bank</option>
+                            <option>Commercial Bank</option>
+                            <option>Hatton National Bank</option>
+                            <option>Sampath Bank</option>
+                            <option>Other</option>
+
+                        </select>
+
+
+                        <label>Branch Name *</label>
+
+                        <input type="text" id="branchName" required>
+
+
+                        <label>Account Holder Name *</label>
+
+                        <input type="text" id="accountHolder" required>
+
+
+                        <label>Account Number *</label>
+
+                        <input type="text" id="accountNumber"
+                               maxlength="14" required>
+
+
+                        <label>Account Type *</label>
+
+                        <select id="accountType" required>
+
+                            <option value="">Select Account Type</option>
+
+                            <option>Current Account</option>
+                            <option>Savings Account</option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- ========== STEP 4 ========== -->
+
+                    <div class="form-step">
+
+                        <h2>Document Upload</h2>
+
+                        <p class="subtitle">
+                            Upload the required documents according
+                            to your selected business type.
+                        </p>
+
+
+                        <!-- COMMON NIC -->
+
+                        <h3>Merchant Identification</h3>
+
+                        <label>Merchant NIC Copy *</label>
+
+                        <input type="file" id="nicDocument"
+                               accept=".pdf,.jpg,.jpeg,.png" required>
+
+
+                        <!-- SOLE AND PRIVATE -->
+
+                        <div id="businessDocuments" class="hidden">
+
+                            <h3>Business Registration Documents</h3>
+
+                            <label>Business Registration Certificate *</label>
+
+                            <input type="file" id="registrationDocument"
+                                   accept=".pdf,.jpg,.jpeg,.png">
+
+
+                            <label>Owner / Directors' NIC Copies *</label>
+
+                            <input type="file" id="directorNicDocuments"
+                                   accept=".pdf,.jpg,.jpeg,.png"
+                                   multiple>
+
+                        </div>
+
+
+                        <!-- PRIVATE LIMITED ONLY -->
+
+                        <div id="privateDocuments" class="hidden">
+
+                            <h3>Private Limited Company Documents</h3>
+
+                            <label>Form 1 *</label>
+
+                            <input type="file" id="form1Document"
+                                   accept=".pdf,.jpg,.jpeg,.png">
+
+
+                            <label>Articles of Association *</label>
+
+                            <input type="file" id="articlesDocument"
+                                   accept=".pdf,.jpg,.jpeg,.png">
+
+
+                            <label>Board Resolution *</label>
+
+                            <input type="file" id="boardResolution"
+                                   accept=".pdf,.jpg,.jpeg,.png">
+
+                        </div>
+
+
+                        <!-- BANK DOCUMENT -->
+
+                        <h3>Bank Account Documents</h3>
+
+                        <label>Bank Account Proof *</label>
+
+                        <input type="file" id="bankDocument"
+                               accept=".pdf,.jpg,.jpeg,.png" required>
+
+
+                        <!-- OTHER DOCUMENTS -->
+
+                        <label>Other Supporting Documents</label>
+
+                        <input type="file" id="additionalDocument"
+                               accept=".pdf,.jpg,.jpeg,.png"
+                               multiple>
+
+
+                        <!-- RISK ANALYZER -->
+
+                        <div class="risk-panel">
+
+                            <h3>Merchant Risk Assessment</h3>
+
+                            <p>
+                                Check your application for missing
+                                information and potential inconsistencies.
+                            </p>
+
+                            <button type="button" id="runRiskBtn"
+                                    class="secondary-btn">
+                                Run Risk Assessment
+                            </button>
+
+                            <div id="riskResult" class="hidden">
+
+                                <h3 id="riskLevel"></h3>
+
+                                <p id="riskScore"></p>
+
+                                <ul id="riskReasons"></ul>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- DECLARATION -->
+
+                        <div class="declaration">
+
+                            <input type="checkbox" id="declaration"
+                                   required>
+
+                            <label for="declaration">
+
+                                I confirm that all information and
+                                documents provided are accurate and genuine.
+
+                            </label>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- NAVIGATION BUTTONS -->
+
+                    <div class="form-buttons">
+
+                        <button type="button" id="previousBtn"
+                                class="secondary-btn hidden">
+                            Previous
+                        </button>
+
+                        <button type="button" id="nextBtn"
+                                class="primary-btn">
+                            Next
+                        </button>
+
+                        <button type="submit" id="submitBtn"
+                                class="primary-btn hidden">
+                            Submit Application
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- ========== STATUS PAGE ========== -->
+
+            <div id="statusPage" class="page hidden">
+
+                <h1>Application Status</h1>
+
+                <div class="stat-card">
+
+                    <h3>Merchant Application Details</h3>
+
+                    <p>
+                        Ticket Number:
+                        <strong id="ticketNumber">-</strong>
+                    </p>
+
+                    <p>
+                        Business Name:
+                        <strong id="statusBusiness">-</strong>
+                    </p>
+
+                    <p>
+                        Facility:
+                        <strong id="statusFacility">-</strong>
+                    </p>
+
+                    <p>
+                        Submission Date:
+                        <strong id="statusDate">-</strong>
+                    </p>
+
+                    <p>
+                        Current Status:
+                        <span id="applicationStatus"
+                              class="status-badge">
+                            No Application
+                        </span>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SUCCESS MODAL ================= -->
+
+<div id="successModal" class="modal hidden">
+
+    <div class="modal-content">
+
+        <div class="success-icon">✓</div>
+
+        <h2>Application Submitted!</h2>
+
+        <p>
+            Your merchant application has been submitted successfully.
+        </p>
+
+        <h3 id="successReference"></h3>
+
+        <button id="closeModal" class="primary-btn">
+            Continue
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- ================= MERCHANT ASSISTANT ================= -->
+
+<div id="assistantWidget">
+
+    <button id="assistantToggle" type="button">
+        ✦ Merchant Assistant
+    </button>
+
+    <div id="assistantPanel" class="hidden">
+
+        <div class="assistant-header">
+
+            <div>
+                <strong>Asia Bank Assistant</strong>
+                <small>Merchant Support</small>
+            </div>
+
+            <button id="closeAssistant" type="button">
+                ×
+            </button>
+
+        </div>
+
+        <div id="chatMessages" class="chat-messages">
+
+            <div class="bot-message">
+                Hello! Welcome to Asia Bank Merchant Support.
+                How can I help you today?
+            </div>
+
+        </div>
+
+        <div class="chat-input-area">
+
+            <input type="text" id="chatInput"
+                   placeholder="Ask a question...">
+
+            <button id="sendMessage" type="button">
+                Send
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>

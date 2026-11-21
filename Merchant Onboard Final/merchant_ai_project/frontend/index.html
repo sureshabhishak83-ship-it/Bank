@@ -1,0 +1,629 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merchant Onboarding | Sampath Bank</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ambient ambient-one"></div>
+<div class="ambient ambient-two"></div>
+
+<header class="topbar">
+    <a class="brand" href="#">
+        <span class="brand-mark">S</span>
+        <span>
+            <strong>SAMPATH BANK</strong>
+            <small>Digital Merchant Onboarding</small>
+        </span>
+    </a>
+    <div class="secure-label">
+        <span class="secure-dot"></span> Academic Prototype · No Live Bank Connection
+    </div>
+</header>
+
+<div class="demo-banner" role="note"><strong>STUDENT DEMONSTRATION ONLY.</strong> Not an official Sampath Bank service. Use only synthetic test identities and documents. No real customer information.</div>
+<main class="app-shell">
+
+<!-- LOGIN SCREEN -->
+<section class="screen active" id="loginScreen">
+
+    <div class="welcome-copy">
+        <p class="eyebrow">WELCOME TO SAMPATH BANK</p>
+        <h1>Grow your business.<br>
+            <span>We'll help you get started.</span>
+        </h1>
+
+        <p class="muted large">
+            Apply for merchant payment services through
+            a guided digital onboarding experience.
+        </p>
+
+        <div class="benefit-row">
+            <div class="benefit-icon">✓</div>
+            <div>
+                <strong>Guided application</strong>
+                <small>Know what documents you need.</small>
+            </div>
+        </div>
+
+        <div class="benefit-row">
+            <div class="benefit-icon">✦</div>
+            <div>
+                <strong>AI-assisted checks</strong>
+                <small>Demo checks flag information for staff review.</small>
+            </div>
+        </div>
+
+        <div class="floating-orb orb-login"></div>
+    </div>
+
+    <div class="login-card glass-card">
+        <div class="card-heading">
+            <p class="eyebrow">MERCHANT PORTAL</p>
+            <h2>Sign in to continue</h2>
+            <p class="muted">Use your portal account details.</p>
+        </div>
+
+        <form id="loginForm">
+            <label for="username">Username</label>
+            <input id="username" name="username"
+                   autocomplete="username"
+                   placeholder="Enter your username" required>
+
+            <label for="password">Password</label>
+            <div class="password-wrap">
+                <input id="password" name="password" type="password"
+                       autocomplete="current-password"
+                       placeholder="Enter your password" required>
+                <button type="button" class="show-password"
+                        id="togglePassword">Show</button>
+            </div>
+
+            <div class="form-inline">
+                <label class="check-label">
+                    <input type="checkbox" id="remember">
+                    Remember me
+                </label>
+                <button class="text-button" type="button"
+                        id="forgotLink">Forgot password?</button>
+            </div>
+
+            <button class="primary-button full" type="submit">
+                Sign in <span>→</span>
+            </button>
+        </form>
+
+        <div class="divider"><span>NEW TO THE PORTAL?</span></div>
+
+        <button class="secondary-button full" id="startApplication"
+                type="button">
+            Start a merchant application
+        </button>
+    </div>
+</section>
+
+
+<!-- APPLICATION SCREEN -->
+<section class="screen" id="applicationScreen">
+
+    <div class="page-heading">
+        <p class="eyebrow">MERCHANT APPLICATION</p>
+        <h1>Let's set up your business</h1>
+        <p class="muted">
+            Complete each step. Review your information before submitting.
+        </p>
+    </div>
+
+    <nav class="stepper" aria-label="Application steps">
+        <div class="step active" data-step-indicator="1">
+            <span>01</span>
+            <div>
+                <strong>Business details</strong>
+                <small>Business type & documents</small>
+            </div>
+        </div>
+
+        <div class="step" data-step-indicator="2">
+            <span>02</span>
+            <div>
+                <strong>Bank details</strong>
+                <small>Account & statement</small>
+            </div>
+        </div>
+
+        <div class="step" data-step-indicator="3">
+            <span>03</span>
+            <div>
+                <strong>Review</strong>
+                <small>AI-assisted evaluation</small>
+            </div>
+        </div>
+    </nav>
+
+
+<form id="merchantForm" novalidate>
+
+<!-- STEP 1: BUSINESS DETAILS -->
+<section class="form-panel active" data-panel="1">
+
+    <div class="panel-heading">
+        <div>
+            <p class="eyebrow">STEP 01 / 03</p>
+            <h2>Business information</h2>
+        </div>
+        <span class="panel-icon">▤</span>
+    </div>
+
+<!-- BUSINESS TYPE -->
+    <div class="form-group">
+        <label>Business type <span class="required">*</span></label>
+
+        <div class="business-types">
+
+            <label class="type-option">
+                <input type="radio" name="businessType"
+                       value="individual" checked>
+                <span class="type-symbol">👤</span>
+                <strong>Individual</strong>
+                <small>Personal merchant</small>
+            </label>
+
+            <label class="type-option">
+                <input type="radio" name="businessType" value="sole">
+                <span class="type-symbol">🏪</span>
+                <strong>Sole proprietor</strong>
+                <small>One business owner</small>
+            </label>
+
+            <label class="type-option">
+                <input type="radio" name="businessType" value="private">
+                <span class="type-symbol">🏢</span>
+                <strong>Private limited</strong>
+                <small>Registered company</small>
+            </label>
+
+        </div>
+    </div>
+
+
+<!-- COMMON BUSINESS DETAILS -->
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label for="legalName">Legal name <span class="required">*</span></label>
+            <input id="legalName" name="legalName"
+                   placeholder="Name as shown on ID" required>
+        </div>
+
+        <div class="form-group">
+            <label for="businessName">Business name <span class="required">*</span></label>
+            <input id="businessName" name="businessName"
+                   placeholder="Trading or registered name" required>
+        </div>
+
+<!-- BUSINESS CATEGORY -->
+        <div class="form-group">
+            <label for="businessCategory">
+                Business category <span class="required">*</span>
+            </label>
+
+            <select id="businessCategory" name="businessCategory" required>
+                <option value="">Select business category</option>
+                <option>Restaurant / Cafe</option>
+                <option>Hotel / Guest house</option>
+                <option>Event management</option>
+                <option>Pharmacy</option>
+                <option>Retail shop</option>
+                <option>Supermarket</option>
+                <option>Clothing / Fashion</option>
+                <option>Professional services</option>
+                <option>Online business / E-commerce</option>
+                <option>Travel / Tourism</option>
+                <option>Healthcare</option>
+                <option>Education</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+<!-- OTHER CATEGORY -->
+        <div class="form-group" id="otherCategoryGroup" hidden>
+            <label for="otherCategory">
+                Enter business category <span class="required">*</span>
+            </label>
+            <input id="otherCategory" name="otherCategory"
+                   placeholder="Enter your business category"
+                   disabled>
+        </div>
+
+ <!-- FACILITY TYPE -->
+ <!-- FACILITY TYPE -->
+        <div class="form-group">
+            <label for="facilityType">
+                Facility type <span class="required">*</span>
+            </label>
+
+            <select id="facilityType" name="facilityType" required>
+                <option value="">Select facility type</option>
+                <option value="POS Only">POS Only</option>
+                <option value="QR Only">QR Only</option>
+                <option value="IPG Only">IPG Facility Only</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="nicNumber">
+                NIC number <span class="required">*</span>
+            </label>
+            <input id="nicNumber" name="nicNumber"
+                   type="text" maxlength="12"
+                   placeholder="Enter NIC number"
+                   autocomplete="off"
+                   required>
+      </div>
+
+        <div class="form-group">
+            <label for="contactNo">
+                Contact number <span class="required">*</span>
+            </label>
+            <input id="contactNo" name="contactNo" type="tel"
+                   placeholder="+94 7X XXX XXXX" required>
+        </div>
+
+        <div class="form-group full-span">
+            <label for="registeredAddress">
+                Registered / residential address
+                <span class="required">*</span>
+            </label>
+            <textarea id="registeredAddress" name="registeredAddress"
+                      rows="2" placeholder="Street, town, district"
+                      required></textarea>
+        </div>
+
+    </div>
+
+
+<!-- DYNAMIC BUSINESS DETAILS -->
+    <div id="dynamicBusinessFields"></div>
+
+
+    <!-- DOCUMENT UPLOADS -->
+    <div class="upload-section">
+
+        <div class="upload-heading">
+            <div>
+                <h3>Required documents</h3>
+                <p class="muted">
+                    Upload clear JPG, PNG or PDF files.
+                    Documents change according to business type.
+                </p>
+            </div>
+            <span class="upload-badge">PDF · JPG · PNG</span>
+        </div>
+
+        <div class="upload-grid" id="documentUploads"></div>
+    </div>
+
+
+    <div class="panel-actions">
+        <button type="button" class="secondary-button"
+                id="backToLogin">← Back</button>
+
+        <button type="button" class="primary-button" id="toBank">
+            Continue to bank details <span>→</span>
+        </button>
+    </div>
+
+</section>
+
+
+<!-- STEP 2: BANK DETAILS -->
+<section class="form-panel" data-panel="2">
+
+    <div class="panel-heading">
+        <div>
+            <p class="eyebrow">STEP 02 / 03</p>
+            <h2>Merchant bank details</h2>
+            <p class="muted">
+                Provide the account where your merchant settlements should be paid.
+            </p>
+        </div>
+        <span class="panel-icon">⌁</span>
+    </div>
+
+    <div class="notice">
+        <strong>Important</strong>
+        <span>
+            Use an account held in the merchant or registered business name.
+            Bank details are for this demo only.
+        </span>
+    </div>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label for="holdingBank">
+                Account-holding bank <span class="required">*</span>
+            </label>
+
+            <select id="holdingBank" name="holdingBank" required>
+                <option value="">Choose your bank</option>
+                <option>Hatton National Bank (HNB)</option>
+                <option>Commercial Bank of Ceylon</option>
+                <option>National Savings Bank (NSB)</option>
+                <option>National Development Bank (NDB)</option>
+                <option>Amana Bank</option>
+                <option>People's Bank</option>
+                <option>Bank of Ceylon (BOC)</option>
+                <option value="Other licensed bank">Other licensed bank</option>
+            </select>
+        </div>
+
+        <!-- OTHER BANK -->
+        <div class="form-group" id="otherBankGroup" hidden>
+            <label for="otherBankName">
+                Enter bank name <span class="required">*</span>
+            </label>
+            <input id="otherBankName" name="otherBankName"
+                   placeholder="Enter bank name" disabled>
+        </div>
+
+        <div class="form-group">
+            <label for="accountName">
+                Account holder name <span class="required">*</span>
+            </label>
+            <input id="accountName" name="accountName"
+                   placeholder="Name on bank account" required>
+        </div>
+
+        <div class="form-group">
+            <label for="accountNo">
+                Account number <span class="required">*</span>
+            </label>
+            <input id="accountNo" name="accountNo"
+                   type="text" inputmode="numeric"
+                   maxlength="14" pattern="[0-9]{1,14}"
+                   placeholder="Enter account number"
+                   autocomplete="off" required>
+            <small class="muted">Maximum 14 digits. Numbers only.</small>
+        </div>
+
+        <div class="form-group">
+            <label for="bankCode">
+                Bank code <span class="required">*</span>
+            </label>
+            <input id="bankCode" name="bankCode"
+                   placeholder="Enter bank code" required>
+        </div>
+
+        <div class="form-group">
+            <label for="branchCode">
+                Branch code <span class="required">*</span>
+            </label>
+            <input id="branchCode" name="branchCode"
+                   placeholder="Enter branch code" required>
+        </div>
+
+        <div class="form-group">
+            <label for="branchName">Branch name</label>
+            <input id="branchName" name="branchName"
+                   placeholder="Enter branch name">
+        </div>
+
+        <div class="form-group full-span">
+            <label for="bankStatement">
+                Bank statement / account confirmation
+                <span class="required">*</span>
+            </label>
+
+            <label class="file-drop" for="bankStatement">
+                <span class="upload-symbol">↑</span>
+                <strong>Choose a statement file</strong>
+                <small>PDF, JPG or PNG · max 10 MB</small>
+
+                <input id="bankStatement" name="bankStatement"
+                       type="file" accept=".pdf,.jpg,.jpeg,.png"
+                       required>
+
+                <span class="file-name" id="bankStatementName">
+                    No file selected
+                </span>
+            </label>
+        </div>
+ </div>
+
+<div class="ai-hint">
+        <span class="sparkle">✦</span>
+        <div>
+            <strong>AI account consistency check</strong>
+            <p>
+                The prototype AI system compares the account holder
+                name with merchant documents and flag differences.
+            </p>
+        </div>
+    </div>
+
+    <div class="panel-actions">
+        <button type="button" class="secondary-button"
+                id="backToBusiness">← Previous</button>
+
+        <button type="button" class="primary-button" id="toReview">
+            Review application <span>→</span>
+        </button>
+    </div>
+
+</section>
+
+
+<!-- STEP 3: REVIEW -->
+<section class="form-panel" data-panel="3">
+
+    <div class="panel-heading">
+        <div>
+            <p class="eyebrow">STEP 03 / 03</p>
+            <h2>Review & submit</h2>
+            <p class="muted">
+                Check the summary before sending your demo application.
+            </p>
+        </div>
+        <span class="panel-icon">✓</span>
+    </div>
+
+    <div class="review-summary" id="reviewSummary"></div>
+
+    <div class="privacy-note">
+        <span>🔒</span>
+    </div>
+
+    <label class="check-label consent">
+        <input type="checkbox" id="consent" required>
+        I confirm that the information entered is accurate and
+        understand that the AI result is only an initial review recommendation.
+    </label>
+
+    <div class="panel-actions">
+        <button type="button" class="secondary-button"
+                id="backToBank">← Previous</button>
+
+        <button type="submit" class="primary-button"
+                id="submitApplication">
+            Submit & evaluate <span>✦</span>
+        </button>
+    </div>
+
+</section>
+
+</form>
+</section>
+
+
+<!-- RESULT SCREEN -->
+<section class="screen" id="resultScreen">
+
+    <div class="result-card glass-card">
+
+        <div class="success-mark" id="resultIcon">✦</div>
+
+        <p class="eyebrow">APPLICATION DEMO COMPLETE</p>
+
+        <h1 id="resultTitle">Thank you for applying</h1>
+
+        <p class="muted" id="resultIntro">
+            The uploaded test documents have been evaluated for initial officer attention.
+        </p>
+
+        <div class="evaluation-box">
+
+            <div class="evaluation-top">
+                <div>
+                    <p class="eyebrow">INITIAL SCREENING RESULT</p>
+                    <h2 id="riskLabel">Review required</h2>
+                </div>
+                <span class="risk-pill" id="riskPill">DEMO RESULT</span>
+            </div>
+
+            <p id="riskExplanation">
+                This is a demonstration result, not a real bank risk decision.
+            </p>
+
+            <div class="review-list" id="reviewList"></div>
+        </div>
+
+        <div class="result-footnote">
+            <strong>What happens next?</strong>
+           
+        </div>
+
+        <button class="primary-button full" id="startAgain">
+            Return to welcome page
+        </button>
+
+    </div>
+</section>
+
+</main>
+
+
+<!-- FLOATING AI CALL AGENT -->
+<button class="ai-agent-button" id="agentButton"
+        aria-label="Open AI call agent">
+    <span class="agent-face">✦</span>
+    <span class="agent-label">AI Call Agent</span>
+    <span class="agent-pulse"></span>
+</button>
+
+<aside class="agent-panel" id="agentPanel"
+       aria-label="AI call agent assistant" hidden>
+
+    <div class="agent-header">
+        <div class="agent-avatar">✦</div>
+        <div>
+            <strong>Merchant Guide</strong>
+            <small><span class="online-dot"></span> Demo assistant</small>
+        </div>
+        <button type="button" id="closeAgent"
+                aria-label="Close assistant">×</button>
+    </div>
+
+    <div class="agent-messages" id="agentMessages">
+        <div class="agent-message">
+            <center>Hello! I can guide you through the merchant application.</center>
+			What would you like help with?
+        </div>
+    </div>
+
+    <div class="agent-quick-actions">
+        <button type="button" data-help="documents">Required documents</button>
+        <button type="button" data-help="risk">AI risk review</button>
+        <button type="button" data-help="privacy">Privacy</button>
+    </div>
+
+    <form id="agentForm" class="agent-input-row">
+        <input id="agentInput" placeholder="Ask a question..."
+               aria-label="Ask the assistant">
+        <button type="submit" aria-label="Send message">↑</button>
+    </form>
+
+    <p class="agent-disclaimer">Demo assistant · not a real call centre</p>
+</aside>
+
+
+<!-- FORGOT PASSWORD MODAL -->
+<div class="modal-backdrop" id="forgotModal" hidden>
+
+    <div class="modal glass-card" role="dialog"
+         aria-modal="true" aria-labelledby="forgotTitle">
+
+        <button class="modal-close" id="closeForgot"
+                aria-label="Close">×</button>
+
+        <p class="eyebrow">ACCOUNT SUPPORT</p>
+        <h2 id="forgotTitle">Reset your password</h2>
+
+        <p class="muted">
+            Enter your registered email address.
+           
+        </p>
+
+        <form id="forgotForm">
+            <label for="resetEmail">Registered email</label>
+            <input id="resetEmail" type="email"
+                   placeholder="you@example.com" required>
+
+            <button class="primary-button full" type="submit">
+                Show reset instructions
+            </button>
+
+            <p id="resetMessage" class="form-note"></p>
+        </form>
+    </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
